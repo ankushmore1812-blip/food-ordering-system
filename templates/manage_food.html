@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}Manage Food - Foodie Express{% endblock %}
+
+{% block content %}
+<h1 class="section-title">Manage Food 🍔</h1>
+
+<p>
+    <a class="btn" href="{{ url_for('add_food_page') }}">+ Add Food</a>
+    <a class="btn btn-secondary" href="{{ url_for('admin') }}">Dashboard</a>
+</p>
+
+<div class="table-wrap">
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Food</th>
+        <th>Category</th>
+        <th>Price</th>
+        <th>Availability</th>
+        <th>Actions</th>
+    </tr>
+
+    {% for food in foods %}
+    <tr>
+        <td>{{ food.id }}</td>
+        <td>{{ food.name }}</td>
+        <td>{{ food.category }}</td>
+        <td>₹{{ "%.2f"|format(food.price|float) }}</td>
+
+        <td>
+            {% if food.available %}
+                Available
+            {% else %}
+                Unavailable
+            {% endif %}
+        </td>
+
+        <td>
+            <form class="inline-form" method="POST"
+                  action="{{ url_for('toggle_food', food_id=food.id) }}">
+                <button class="btn" type="submit">
+                    {% if food.available %}Disable{% else %}Enable{% endif %}
+                </button>
+            </form>
+
+            <form class="inline-form" method="POST"
+                  action="{{ url_for('delete_food', food_id=food.id) }}"
+                  onsubmit="return confirm('Delete this food dish?')">
+                <button class="btn btn-secondary" type="submit">
+                    Delete
+                </button>
+            </form>
+        </td>
+    </tr>
+    {% else %}
+    <tr>
+        <td colspan="6">No food dishes found.</td>
+    </tr>
+    {% endfor %}
+</table>
+</div>
+{% endblock %}

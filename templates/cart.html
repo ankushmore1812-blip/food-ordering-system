@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Shopping Cart - Foodie Express</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap');
+        *{margin:0; padding:0; box-sizing:border-box; font-family:'Poppins',sans-serif}
+        body{
+            background: #fffaf5;
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        .container{
+            max-width: 950px;
+            margin: 20px auto;
+            background: white;
+            padding: 32px;
+            border-radius: 22px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.06);
+            border: 1px solid #fff0e6;
+        }
+        .cart-header{
+            display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;
+            margin-bottom: 25px; padding-bottom:20px; border-bottom:1px dashed #ffe0cc;
+        }
+        .cart-header h1{font-size:28px; font-weight:800; color:#111;}
+        .cart-header span{
+            background:#fff0e6; color:#ff6a00; padding:6px 14px; border-radius:20px;
+            font-size:12px; font-weight:700;
+        }
+
+        /* CART ITEM - SAME DATA, NEW LOOK */
+        .cart-item{
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            padding: 18px;
+            margin-bottom:14px;
+            border-radius:16px;
+            background: #fffaf5;
+            border: 1px solid #ffe9d6;
+            transition: all 0.3s ease;
+        }
+        .cart-item:hover{
+            background: white;
+            border-color: #ff6a00;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(255,106,0,0.08);
+        }
+        .item-left{
+            display:flex; gap:14px; align-items:center;
+        }
+        .item-img{
+            width:65px; height:65px; border-radius:14px; object-fit:cover;
+            background:#fff0e6; display:flex; align-items:center; justify-content:center; font-size:28px;
+            flex-shrink:0;
+        }
+        .item-info h3{font-size:16px; font-weight:700; color:#111; margin-bottom:4px;}
+        .item-info p{font-size:12px; color:#777; line-height:1.4;}
+        .price{
+            color: #111;
+            font-weight: 800;
+            font-size:18px;
+            text-align:right;
+        }
+        .price small{
+            display:block; font-size:11px; color:#888; font-weight:600; margin-top:2px;
+        }
+
+        /* TOTAL SECTION */
+        .total-box{
+            background: linear-gradient(135deg,#111 0%,#333 100%);
+            color: white;
+            border-radius:18px;
+            padding:22px 24px;
+            margin-top: 25px;
+            display:flex; justify-content:space-between; align-items:center;
+            position:relative; overflow:hidden;
+        }
+        .total-box::after{
+            content:'₹'; position:absolute; right:15px; top:-10px; font-size:80px; font-weight:800; opacity:0.05;
+        }
+        .total{
+            text-align: right;
+            font-size: 22px;
+            margin:0;
+        }
+        .btn{
+            display: inline-block;
+            padding: 14px 28px;
+            margin-top: 18px;
+            border-radius: 12px;
+            text-decoration: none;
+            color: white;
+            background: linear-gradient(90deg,#ff6a00,#ee0979);
+            font-weight:700;
+            font-size:14px;
+            transition:0.3s;
+            border:none;
+            text-align:center;
+        }
+        .btn:hover{
+            transform: translateY(-2px);
+            box-shadow:0 10px 25px rgba(238,9,121,0.25);
+        }
+        .btn-secondary{
+            background: white;
+            color: #333;
+            border: 1.5px solid #eee;
+            margin-left:10px;
+        }
+        .btn-secondary:hover{background:#f5f5f5; box-shadow:none; transform:none;}
+
+        .checkout-actions{
+            display:flex; justify-content:flex-end; align-items:center; flex-wrap:wrap; margin-top:20px; gap:10px;
+        }
+
+        /* EMPTY STATE */
+        .empty{
+            text-align: center;
+            padding: 50px 20px;
+        }
+        .empty-icon{
+            font-size:70px; background:#fff0e6; width:100px; height:100px; line-height:100px;
+            border-radius:50%; margin:0 auto 20px;
+        }
+        .empty h2{font-size:22px; margin-bottom:8px;}
+        .empty p{color:#777; font-size:14px; margin-bottom:20px;}
+
+        @media(max-width:600px){
+            .container{padding:20px 16px}
+            .cart-item{flex-direction:column; align-items:flex-start}
+            .price{text-align:left}
+            .checkout-actions{justify-content:center; flex-direction:column}
+            .checkout-actions .btn{width:100%}
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="cart-header">
+        <h1>Your Shopping Cart 🛒</h1>
+        {% if cart_items %}
+            <span>{{ cart_items|length }} Items in Cart</span>
+        {% endif %}
+    </div>
+
+    {% if cart_items %}
+        <!-- SAME LOOP - NO FUNCTIONALITY CHANGE -->
+        {% for item in cart_items %}
+        <div class="cart-item">
+            <div class="item-left">
+                <div class="item-img">
+                    {% if item.image %}
+                        <img src="{{ item.image }}" alt="{{ item.name }}" style="width:100%; height:100%; object-fit:cover; border-radius:14px;" onerror="this.style.display='none'; this.parentElement.innerHTML='🍔'">
+                    {% else %}
+                        🍔
+                    {% endif %}
+                </div>
+                <div class="item-info">
+                    <h3>{{ item.name }}</h3>
+                    <p>Price: ₹{{ "%.2f"|format(item.price|float) }} × Qty: {{ item.quantity }}</p>
+                    <p style="color:#ff6a00; font-weight:600; font-size:11px;">🔥 Fresh & Hot</p>
+                </div>
+            </div>
+
+            <div class="price">
+                ₹{{ "%.2f"|format(item.subtotal) }}
+                <small>{{ item.quantity }} × ₹{{ "%.2f"|format(item.price|float) }}</small>
+            </div>
+        </div>
+        {% endfor %}
+
+        <div class="total-box">
+            <div>
+                <div style="font-size:12px; opacity:0.7;">Total Payable Amount</div>
+                <div style="font-size:13px; margin-top:4px;"><span style="color:#4eff8a;">✓ FREE Delivery</span> • No extra charges</div>
+            </div>
+            <div class="total">
+                <strong>Total: ₹{{ "%.2f"|format(total) }}</strong>
+            </div>
+        </div>
+
+        <div class="checkout-actions">
+            <a href="{{ url_for('menu') }}" class="btn btn-secondary">
+                ← Continue Shopping
+            </a>
+            <a href="{{ url_for('checkout') }}" class="btn">
+                Proceed to Checkout →
+            </a>
+        </div>
+
+    {% else %}
+        <!-- SAME ELSE BLOCK - NO CHANGE -->
+        <div class="empty">
+            <div class="empty-icon">🛒</div>
+            <h2>Your cart is empty 😔</h2>
+            <p>Add some delicious dishes to get started. Your cravings are waiting!</p>
+            <a href="{{ url_for('menu') }}" class="btn">
+                Browse Food Menu 🍕
+            </a>
+            <div style="margin-top:25px; font-size:12px; color:#aaa;">
+                ⭐ 4.9 Rated • 100+ Dishes • 30min Delivery
+            </div>
+        </div>
+    {% endif %}
+</div>
+</body>
+</html>

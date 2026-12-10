@@ -1,0 +1,140 @@
+{% extends "base.html" %}
+{% block title %}Login - Foodie Express{% endblock %}
+
+{% block content %}
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap');
+    *{font-family:'Poppins',sans-serif}
+
+    .login-wrapper{
+        min-height: 82vh;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        max-width: 1000px;
+        margin: 35px auto;
+        background: white;
+        border-radius: 24px;
+        overflow: hidden;
+        box-shadow: 0 20px 60px rgba(0,0,0,0.08);
+        border: 1px solid #fff0e6;
+    }
+
+    /* LEFT - FORM - SAME FUNCTIONALITY */
+    .login-right{
+        padding: 45px 40px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        order: 2;
+    }
+    .form-card{width:100%; background:transparent; box-shadow:none; padding:0; border:none; text-align:left;}
+    .form-card h1{font-size:28px; font-weight:800; color:#111; text-align:left; margin-bottom:6px;}
+    .form-card p.head-sub{text-align:left; color:#666; font-size:13.5px; margin-bottom:24px; line-height:1.5;}
+
+    .form-card label{font-size:11.5px; font-weight:700; color:#444; display:block; margin:18px 0 6px; letter-spacing:0.5px; text-transform:uppercase;}
+    .form-card input{
+        width:100%; padding:14px 16px; border-radius:12px; border:1.5px solid #ffe0cc; outline:none;
+        font-size:14px; background:#fffaf5; transition:0.3s;
+    }
+    .form-card input:focus{border-color:#ff6a00; background:white; box-shadow:0 0 0 4px rgba(255,106,0,0.08);}
+
+    .btn{
+        width:100%; padding:14px; border-radius:12px; border:none; font-weight:700; font-size:14px;
+        cursor:pointer; background:linear-gradient(90deg,#ff6a00,#ee0979); color:white; margin-top:24px; transition:0.3s;
+    }
+    .btn:hover{transform:translateY(-2px); box-shadow:0 10px 25px rgba(238,9,121,0.25);}
+
+    .extra-row{display:flex; justify-content:space-between; align-items:center; margin-top:14px; font-size:12px;}
+    .extra-row a{color:#ff6a00; text-decoration:none; font-weight:600;}
+
+    .register-link{text-align:center; margin-top:22px; font-size:13px; color:#555; background:#fffaf5; padding:12px; border-radius:12px; border:1px dashed #ffe0cc;}
+    .register-link a{color:#ff6a00; font-weight:700; text-decoration:none;}
+
+    /* RIGHT - BRANDING */
+    .login-left{
+        background: linear-gradient(160deg, #1a1a1a 0%, #333 100%);
+        color: white;
+        padding: 45px 40px;
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        order: 1;
+    }
+    .login-left::before{
+        content:''; position:absolute; top:-60px; right:-60px; width:180px; height:180px;
+        background: linear-gradient(135deg,#ff6a00,#ee0979); border-radius:50%; opacity:0.15;
+    }
+    .login-left h2{font-size:32px; font-weight:800; line-height:1.2; position:relative;}
+    .login-left p.sub{font-size:13.5px; opacity:0.7; margin-top:12px; line-height:1.6; position:relative;}
+    
+    .login-food-preview{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:28px; position:relative;}
+    .mini-card{background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.1); border-radius:14px; padding:14px; text-align:center;}
+    .mini-card span{font-size:22px} .mini-card p{font-size:11px; margin-top:4px; opacity:0.8}
+
+    .trust{margin-top:28px; display:flex; gap:10px; flex-wrap:wrap; position:relative;}
+    .trust span{background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.1); padding:6px 12px; border-radius:20px; font-size:11px;}
+
+    @media(max-width:850px){
+        .login-wrapper{grid-template-columns:1fr; margin:15px;}
+        .login-right{order:1} .login-left{order:2}
+    }
+</style>
+
+<div class="login-wrapper">
+
+    <!-- LEFT FORM - SAME FUNCTIONALITY -->
+    <div class="login-right">
+        <div class="form-card">
+            <h1>Welcome Back! 👋</h1>
+            <p class="head-sub">Login to order your favourite food.<br>Your cravings are waiting for you!</p>
+
+            <form method="POST">
+                <label>Email Address *</label>
+                <input type="email" name="email" placeholder="you@example.com" required>
+
+                <label>Password *</label>
+                <input type="password" name="password" placeholder="••••••••" required>
+
+                <div class="extra-row">
+                    <label style="margin:0; text-transform:none; font-weight:500; display:flex; align-items:center; gap:6px; font-size:12px;">
+                        <input type="checkbox" style="width:14px;"> Remember me
+                    </label>
+                    <a href="#">Forgot Password?</a>
+                </div>
+
+                <button class="btn" type="submit">Login →</button>
+            </form>
+
+            <div class="register-link">
+                New user? <a href="{{ url_for('register') }}">Create an account</a> and get 50% OFF 🎉
+            </div>
+
+            <p style="text-align:center; font-size:11px; color:#999; margin-top:16px;">🔒 Secure login • 100% safe & protected</p>
+        </div>
+    </div>
+
+    <!-- RIGHT BRANDING - ONLY DESIGN -->
+    <div class="login-left">
+        <h2>Good food is<br>waiting for you! 🍔</h2>
+        <p class="sub">Login now to track your orders, get exclusive offers and order in 1-click.</p>
+
+        <div class="login-food-preview">
+            <div class="mini-card"><span>🍕</span><p>Cheesy Pizza<br><b style="color:#ffce00;">₹299</b></p></div>
+            <div class="mini-card"><span>🍔</span><p>Classic Burger<br><b style="color:#ffce00;">₹199</b></p></div>
+            <div class="mini-card"><span>🍝</span><p>Italian Pasta<br><b style="color:#ffce00;">₹249</b></p></div>
+            <div class="mini-card"><span>🍟</span><p>Crispy Fries<br><b style="color:#ffce00;">₹99</b></p></div>
+        </div>
+
+        <div class="trust">
+            <span>⭐ 4.9 Rating</span>
+            <span>⚡ 30min Delivery</span>
+            <span>🔥 Hot & Fresh</span>
+        </div>
+
+        <p style="margin-top:22px; font-size:11px; opacity:0.5; position:relative;">© 2026 Foodie Express • Made with ❤️ in Ballarpur</p>
+    </div>
+
+</div>
+{% endblock %}

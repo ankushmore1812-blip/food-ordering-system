@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}Customer Orders - Foodie Express{% endblock %}
+
+{% block content %}
+<h1 class="section-title">Customer Orders 📦</h1>
+
+<p>
+    <a class="btn btn-secondary" href="{{ url_for('admin') }}">
+        Back to Dashboard
+    </a>
+</p>
+
+<div class="table-wrap">
+<table>
+    <tr>
+        <th>Order ID</th>
+        <th>Customer</th>
+        <th>Email</th>
+        <th>Phone</th>
+        <th>Address</th>
+        <th>Total</th>
+        <th>Payment</th>
+        <th>Status</th>
+        <th>Update</th>
+    </tr>
+
+    {% for order in orders %}
+    <tr>
+        <td>#{{ order.id }}</td>
+        <td>{{ order.customer_name }}</td>
+        <td>{{ order.email or 'Not available' }}</td>
+        <td>{{ order.phone }}</td>
+        <td>{{ order.address }}</td>
+        <td>₹{{ "%.2f"|format(order.total|float) }}</td>
+        <td>{{ order.payment_method }}</td>
+        <td>{{ order.status }}</td>
+
+        <td>
+            <form method="POST"
+                  action="{{ url_for('update_order', order_id=order.id) }}">
+                <select name="status" required>
+                    {% for status in
+                        ['Pending', 'Confirmed', 'Preparing',
+                         'Delivered', 'Cancelled'] %}
+                    <option value="{{ status }}"
+                        {% if order.status == status %}selected{% endif %}>
+                        {{ status }}
+                    </option>
+                    {% endfor %}
+                </select>
+
+                <button class="btn" type="submit">Update</button>
+            </form>
+        </td>
+    </tr>
+    {% else %}
+    <tr>
+        <td colspan="9">No customer orders found.</td>
+    </tr>
+    {% endfor %}
+</table>
+</div>
+{% endblock %}

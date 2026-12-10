@@ -1,0 +1,177 @@
+{% extends "base.html" %}
+{% block title %}Add Food - Foodie Express{% endblock %}
+
+{% block content %}
+<style>
+    *{font-family:'Poppins',sans-serif}
+
+    .add-wrapper{
+        max-width: 1100px;
+        margin: 30px auto;
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 25px;
+        padding: 0 20px;
+    }
+    .form-card{
+        background:white; border-radius:22px; padding:32px 32px;
+        border:1px solid #fff0e6; box-shadow:0 15px 45px rgba(0,0,0,0.06);
+        text-align:left; width:100%;
+    }
+    .form-card h1{font-size:26px; font-weight:800; color:#111; margin-bottom:4px;}
+    .form-card p.sub{font-size:13px; color:#666; margin-bottom:22px;}
+
+    .form-card label{font-size:11.5px; font-weight:700; color:#444; display:block; margin:16px 0 6px; letter-spacing:0.5px; text-transform:uppercase;}
+    .form-card input, .form-card textarea{
+        width:100%; padding:13px 16px; border-radius:12px; border:1.5px solid #ffe0cc; outline:none;
+        font-size:14px; background:#fffaf5; transition:0.3s;
+    }
+    .form-card textarea{min-height:80px; resize:none;}
+    .form-card input:focus, .form-card textarea:focus{border-color:#ff6a00; background:white; box-shadow:0 0 0 4px rgba(255,106,0,0.08);}
+
+    .btn-row{display:flex; gap:12px; margin-top:24px;}
+    .btn{
+        flex:1; padding:13px; border-radius:12px; border:none; font-weight:700; font-size:13.5px;
+        cursor:pointer; text-align:center; text-decoration:none; transition:0.3s; display:block;
+    }
+    .btn-primary{background:linear-gradient(90deg,#ff6a00,#ee0979); color:white;}
+    .btn-primary:hover{transform:translateY(-2px); box-shadow:0 10px 25px rgba(238,9,121,0.2);}
+    .btn-secondary{background:white; color:#111; border:1.5px solid #eee;}
+    .btn-secondary:hover{background:#111; color:white;}
+
+    /* PREVIEW - ONLY DESIGN */
+    .preview-box{
+        background: linear-gradient(165deg, #111 0%, #333 100%);
+        border-radius:22px; padding:28px 24px; color:white; position:sticky; top:20px;
+        box-shadow:0 15px 45px rgba(0,0,0,0.15);
+    }
+    .preview-box h3{font-size:16px; font-weight:700; margin-bottom:16px; display:flex; align-items:center; gap:8px;}
+    .live-card{
+        background:white; border-radius:16px; overflow:hidden; color:#111;
+        border:1px solid #eee; transition:0.3s;
+    }
+    .live-img{
+        height:180px; background:#fff0e6; display:flex; align-items:center; justify-content:center;
+        font-size:40px; color:#ff6a00; background-size:cover; background-position:center;
+    }
+    .live-content{padding:16px;}
+    .live-content h4{font-size:16px; font-weight:800; margin-bottom:4px;}
+    .live-content p{font-size:12px; color:#666; line-height:1.4;}
+    .live-bottom{display:flex; justify-content:space-between; align-items:center; margin-top:12px;}
+    .live-price{font-size:18px; font-weight:800; color:#ff6a00;}
+    .live-cat{background:#fff0e6; color:#ff6a00; padding:4px 10px; border-radius:20px; font-size:10px; font-weight:700;}
+
+    .tips{margin-top:22px;}
+    .tips h4{font-size:12px; font-weight:700; margin-bottom:10px; opacity:0.7;}
+    .tip-item{background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.08); border-radius:10px; padding:10px 12px; font-size:11px; margin:8px 0; display:flex; gap:8px;}
+
+    @media(max-width:900px){.add-wrapper{grid-template-columns:1fr;}}
+</style>
+
+<div class="add-wrapper">
+
+    <!-- FORM - SAME FUNCTIONALITY -->
+    <div class="form-card">
+        <h1>🍕 Add New Food</h1>
+        <p class="sub">Enter the details of your new dish. It will go live instantly!</p>
+
+        <form method="POST" action="{{ url_for('add_food') }}">
+            <label>Food Name *</label>
+            <input type="text" name="name" placeholder="E.g. Margherita Pizza, Veg Burger" required>
+
+            <label>Description *</label>
+            <textarea name="description" placeholder="Cheesy, spicy, delicious... tell customers why they will love it!" required></textarea>
+
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:15px;">
+                <div>
+                    <label>Price (₹) *</label>
+                    <input type="number" name="price" min="0.01" step="0.01" placeholder="299.00" required>
+                </div>
+                <div>
+                    <label>Category *</label>
+                    <input type="text" name="category" placeholder="Pizza, Burger, Snacks..." required>
+                </div>
+            </div>
+
+            <label>Offline Image Path</label>
+            <input
+                type="text"
+                name="image"
+                id="imageInput"
+                placeholder="/static/images/burger2.jpg"
+            >
+            <div style="font-size:11px; color:#888; margin-top:6px; background:#fffaf5; padding:6px 10px; border-radius:8px;">
+                💡 Tip: Enter the path of an image inside your static/images folder. Leave empty for auto icon.
+            </div>
+
+            <div class="btn-row">
+                <a class="btn btn-secondary" href="{{ url_for('admin') }}">← Back</a>
+                <button class="btn btn-primary" type="submit">Save Food →</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- LIVE PREVIEW - ONLY DESIGN -->
+    <div class="preview-box">
+        <h3>👁️ Live Preview</h3>
+
+        <div class="live-card">
+            <div class="live-img" id="liveImg">🍕</div>
+            <div class="live-content">
+                <h4 id="liveName">Your Food Name</h4>
+                <p id="liveDesc">Your delicious description will appear here...</p>
+                <div class="live-bottom">
+                    <span class="live-price" id="livePrice">₹0.00</span>
+                    <span class="live-cat" id="liveCat">Category</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="tips">
+            <h4>📋 QUICK CHECKLIST</h4>
+            <div class="tip-item"><span>✅</span> Use local images from static/images</div>
+            <div class="tip-item"><span>✅</span> Keep name under 30 chars</div>
+            <div class="tip-item"><span>✅</span> Description should make customers hungry!</div>
+            <div class="tip-item"><span>✅</span> Price includes all taxes</div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    const nameInput = document.querySelector('input[name="name"]');
+    const descInput = document.querySelector('textarea[name="description"]');
+    const priceInput = document.querySelector('input[name="price"]');
+    const catInput = document.querySelector('input[name="category"]');
+    const imgInput = document.getElementById('imageInput');
+
+    if(nameInput) nameInput.addEventListener('input', e => {
+        document.getElementById('liveName').innerText = e.target.value || 'Your Food Name';
+    });
+
+    if(descInput) descInput.addEventListener('input', e => {
+        document.getElementById('liveDesc').innerText = e.target.value || 'Your delicious description will appear here...';
+    });
+
+    if(priceInput) priceInput.addEventListener('input', e => {
+        document.getElementById('livePrice').innerText = '₹' + (e.target.value || '0.00');
+    });
+
+    if(catInput) catInput.addEventListener('input', e => {
+        document.getElementById('liveCat').innerText = e.target.value || 'Category';
+    });
+
+    if(imgInput) imgInput.addEventListener('input', e => {
+        const path = e.target.value.trim();
+        const imgDiv = document.getElementById('liveImg');
+
+        if(path){
+            imgDiv.style.backgroundImage = `url("${path.replace(/"/g, '%22')}")`;
+            imgDiv.innerText = '';
+        } else {
+            imgDiv.style.backgroundImage = 'none';
+            imgDiv.innerText = '🍕';
+        }
+    });
+</script>
+{% endblock %}

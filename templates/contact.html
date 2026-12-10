@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+{% block title %}Contact Us - Foodie Express{% endblock %}
+
+{% block content %}
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap');
+    *{font-family:'Poppins',sans-serif}
+
+    .contact-wrapper{
+        max-width: 1050px;
+        margin: 35px auto;
+        display: grid;
+        grid-template-columns: 0.9fr 1.2fr;
+        gap: 0;
+        background: white;
+        border-radius: 24px;
+        overflow: hidden;
+        box-shadow: 0 20px 60px rgba(0,0,0,0.08);
+        border: 1px solid #fff0e6;
+    }
+
+    /* LEFT INFO - ONLY DESIGN */
+    .contact-left{
+        background: linear-gradient(165deg, #ff6a00 0%, #ee0979 100%);
+        color: white;
+        padding: 40px 35px;
+        position: relative;
+        overflow: hidden;
+    }
+    .contact-left::after{
+        content:'📩'; position:absolute; right:-15px; bottom:-15px; font-size:130px; opacity:0.1;
+    }
+    .contact-left h2{font-size:28px; font-weight:800; line-height:1.2; position:relative;}
+    .contact-left p.sub{font-size:13px; opacity:0.9; margin-top:10px; line-height:1.6; position:relative;}
+    
+    .info-list{margin-top:28px; position:relative;}
+    .info-item{display:flex; gap:14px; align-items:flex-start; margin:18px 0; background:rgba(255,255,255,0.12); padding:12px 14px; border-radius:12px; border:1px solid rgba(255,255,255,0.15);}
+    .info-icon{width:42px; height:42px; background:white; color:#ee0979; border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:18px; flex-shrink:0;}
+    .info-item b{font-size:13px} .info-item span{font-size:12px; opacity:0.9; line-height:1.4; display:block; margin-top:2px;}
+
+    /* RIGHT FORM - SAME FUNCTIONALITY */
+    .contact-right{
+        padding: 40px 38px;
+        background: white;
+    }
+    .form-card{width:100%; background:transparent; box-shadow:none; padding:0; border:none; text-align:left;}
+    .form-card h1{font-size:26px; font-weight:800; color:#111; text-align:left; margin-bottom:4px;}
+    .form-card p.head-p{text-align:left; color:#666; font-size:13px; margin-bottom:22px;}
+
+    .form-card label{font-size:11.5px; font-weight:700; color:#444; display:block; margin:16px 0 6px; letter-spacing:0.5px; text-transform:uppercase;}
+    .form-card input, .form-card textarea{
+        width:100%; padding:13px 16px; border-radius:12px; border:1.5px solid #ffe0cc; outline:none;
+        font-size:14px; background:#fffaf5; transition:0.3s; font-family:'Poppins',sans-serif;
+    }
+    .form-card textarea{resize:none; min-height:110px;}
+    .form-card input:focus, .form-card textarea:focus{border-color:#ff6a00; background:white; box-shadow:0 0 0 4px rgba(255,106,0,0.08);}
+
+    .btn{
+        width:100%; padding:14px; border-radius:12px; border:none; font-weight:700; font-size:14px;
+        cursor:pointer; background:linear-gradient(90deg,#ff6a00,#ee0979); color:white; margin-top:22px; transition:0.3s;
+    }
+    .btn:hover{transform:translateY(-2px); box-shadow:0 10px 25px rgba(238,9,121,0.25);}
+
+    @media(max-width:850px){
+        .contact-wrapper{grid-template-columns:1fr; margin:15px;}
+    }
+</style>
+
+<div class="contact-wrapper">
+    
+    <!-- LEFT - ONLY FOR LOOK -->
+    <div class="contact-left">
+        <h2>Contact Us 📩</h2>
+        <p class="sub">Have a question? We'd love to hear from you. Our team replies within 2 hours!</p>
+
+        <div class="info-list">
+            <div class="info-item">
+                <div class="info-icon">📍</div>
+                <div><b>Our Location</b><span>Ballarpur, Chandrapur,<br>Maharashtra 442701</span></div>
+            </div>
+            <div class="info-item">
+                <div class="info-icon">📞</div>
+                <div><b>Phone</b><span>+91 98765 43210<br>10AM - 11PM, All Days</span></div>
+            </div>
+            <div class="info-item">
+                <div class="info-icon">✉️</div>
+                <div><b>Email</b><span>support@foodieexpress.com<br>care@foodieexpress.com</span></div>
+            </div>
+        </div>
+
+        <div style="margin-top:24px; display:flex; gap:8px; flex-wrap:wrap; position:relative;">
+            <span style="background:rgba(255,255,255,0.15); padding:6px 12px; border-radius:20px; font-size:11px; border:1px solid rgba(255,255,255,0.2);">⏰ 24/7 Support</span>
+            <span style="background:rgba(255,255,255,0.15); padding:6px 12px; border-radius:20px; font-size:11px; border:1px solid rgba(255,255,255,0.2);">⚡ 2hr Reply</span>
+        </div>
+    </div>
+
+    <!-- RIGHT - SAME FUNCTIONALITY -->
+    <div class="contact-right">
+        <div class="form-card">
+            <h1>Send us a Message 💬</h1>
+            <p class="head-p">Fill the form below, we will get back to you super fast!</p>
+
+            <form method="POST">
+                <label>Your Name *</label>
+                <input type="text" name="name" placeholder="John Doe" required>
+
+                <label>Email Address *</label>
+                <input type="email" name="email" placeholder="you@example.com" required>
+
+                <label>Your Message *</label>
+                <textarea name="message" placeholder="Tell us how we can help you... Eg: I have a query about my order" required></textarea>
+
+                <button class="btn" type="submit">Send Message →</button>
+            </form>
+
+            <p style="text-align:center; font-size:11px; color:#999; margin-top:14px;">🔒 Your info is safe with us • We never spam</p>
+        </div>
+    </div>
+
+</div>
+{% endblock %}

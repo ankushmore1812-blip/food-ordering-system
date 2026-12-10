@@ -1,0 +1,147 @@
+{% extends "base.html" %}
+{% block title %}Order Successful - Foodie Express{% endblock %}
+
+{% block content %}
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap');
+    *{font-family:'Poppins',sans-serif}
+    
+    .success-wrapper{
+        max-width: 650px;
+        margin: 30px auto;
+        padding: 0 15px;
+    }
+    .form-card{
+        background: white;
+        border-radius: 24px;
+        padding: 45px 35px 35px;
+        text-align: center;
+        box-shadow: 0 20px 60px rgba(0,0,0,0.08);
+        border: 1px solid #fff0e6;
+        position: relative;
+        overflow: hidden;
+    }
+    .form-card::before{
+        content:''; position:absolute; top:0; left:0; right:0; height:6px;
+        background: linear-gradient(90deg,#ff6a00,#ee0979,#ffce00);
+    }
+
+    /* TICK ANIMATION */
+    .success-icon{
+        width: 90px; height: 90px;
+        background: linear-gradient(135deg,#4eff8a,#00c853);
+        border-radius: 50%;
+        display: flex; align-items: center; justify-content: center;
+        font-size: 45px;
+        margin: 0 auto 20px;
+        box-shadow: 0 12px 25px rgba(0,200,83,0.25);
+        animation: pop 0.6s ease;
+    }
+    @keyframes pop{0%{transform:scale(0)} 60%{transform:scale(1.2)} 100%{transform:scale(1)}}
+
+    .form-card h1{
+        font-size: 28px; font-weight: 800; color: #111; margin-bottom: 8px;
+    }
+    .form-card p.sub{
+        color: #666; font-size: 14px; margin-bottom: 20px;
+    }
+
+    /* ORDER ID CARD */
+    .order-id-box{
+        background: linear-gradient(135deg,#fffaf5 0%,#fff0e6 100%);
+        border: 1.5px dashed #ff9a4a;
+        border-radius: 16px;
+        padding: 18px;
+        margin: 20px 0 25px;
+    }
+    .order-id-box p{font-size:12px; font-weight:700; color:#ff6a00; letter-spacing:2px; text-transform:uppercase; margin-bottom:4px;}
+    .order-id-box h3{font-size:24px; font-weight:800; color:#111;}
+
+    /* TIMELINE */
+    .timeline{
+        display: flex; justify-content: space-between; margin: 30px 0; position: relative;
+    }
+    .timeline::before{
+        content:''; position:absolute; top:18px; left:15%; right:15%; height:3px; background:#eee; z-index:0;
+    }
+    .timeline::after{
+        content:''; position:absolute; top:18px; left:15%; width:25%; height:3px; background:linear-gradient(90deg,#ff6a00,#ee0979); z-index:1;
+    }
+    .step{text-align:center; z-index:2; position:relative; width:70px;}
+    .step-dot{
+        width:38px; height:38px; border-radius:50%; margin:0 auto 8px; display:flex; align-items:center; justify-content:center; font-size:16px;
+        background:white; border:2px solid #eee;
+    }
+    .step.active .step-dot{background:linear-gradient(135deg,#ff6a00,#ee0979); color:white; border-color:transparent; box-shadow:0 6px 15px rgba(238,9,121,0.2)}
+    .step p{font-size:10px; font-weight:700; color:#888}
+    .step.active p{color:#111}
+
+    /* BUTTONS */
+    .btns{display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:10px;}
+    .btn{
+        padding:13px 26px; border-radius:12px; text-decoration:none; font-weight:700; font-size:13px; transition:0.3s; display:inline-block;
+    }
+    .btn-primary{background:linear-gradient(90deg,#ff6a00,#ee0979); color:white;}
+    .btn-primary:hover{transform:translateY(-2px); box-shadow:0 10px 25px rgba(238,9,121,0.25)}
+    .btn-secondary{background:white; color:#333; border:1.5px solid #eee;}
+    .btn-secondary:hover{background:#f5f5f5}
+
+    /* CONFETTI EMOJI BG */
+    .confetti{
+        position:absolute; font-size:22px; opacity:0.15; animation: float 5s ease-in-out infinite;
+    }
+    @keyframes float{0%,100%{transform:translateY(0)} 50%{transform:translateY(-15px)}}
+</style>
+
+<div class="success-wrapper">
+    <div class="form-card">
+        <!-- Confetti Emojis - Only Design -->
+        <span class="confetti" style="left:10%; top:15%;">🎉</span>
+        <span class="confetti" style="right:12%; top:20%; animation-delay:1s">🎊</span>
+        <span class="confetti" style="left:20%; bottom:20%; animation-delay:0.5s">✨</span>
+        <span class="confetti" style="right:18%; bottom:25%; animation-delay:1.5s">🎈</span>
+
+        <div class="success-icon">✓</div>
+
+        <h1>🎉 Order Placed Successfully!</h1>
+        <p class="sub">Thank you for ordering with Foodie Express.<br>Your delicious food is being prepared!</p>
+
+        <!-- Order ID - Same Functionality -->
+        <div class="order-id-box">
+            <p>Your Order ID</p>
+            <h3>#{{ order_id }}</h3>
+            <p style="font-size:11px; letter-spacing:0; text-transform:none; color:#888; margin-top:6px; font-weight:500;">Keep this ID for tracking your order</p>
+        </div>
+
+        <p style="font-size:13px; color:#555; background:#f6fff8; padding:10px 14px; border-radius:10px; border:1px solid #d0f5d6; display:inline-block;">
+            🟢 Your order has been received and is currently <b style="color:#00a82d;">pending</b>.
+        </p>
+
+        <!-- Timeline - Attractive Add -->
+        <div class="timeline">
+            <div class="step active"><div class="step-dot">✓</div><p>Order<br>Placed</p></div>
+            <div class="step"><div class="step-dot">👨‍🍳</div><p>Preparing</p></div>
+            <div class="step"><div class="step-dot">🛵</div><p>On the Way</p></div>
+            <div class="step"><div class="step-dot">🏠</div><p>Delivered</p></div>
+        </div>
+
+        <!-- Buttons - Same Functionality -->
+        <div class="btns">
+            <a class="btn btn-primary" href="{{ url_for('my_orders') }}">
+                View My Orders →
+            </a>
+            <a class="btn btn-secondary" href="{{ url_for('menu') }}">
+                Continue Shopping
+            </a>
+        </div>
+
+        <div style="margin-top:28px; padding-top:18px; border-top:1px dashed #ffe9d6; display:flex; justify-content:center; gap:15px; flex-wrap:wrap; font-size:11px; color:#888;">
+            <span>🛡️ Safe & Secure</span>
+            <span>⚡ 30min Delivery</span>
+            <span>📞 24/7 Support</span>
+        </div>
+    </div>
+
+    <p style="text-align:center; margin-top:18px; font-size:12px; color:#999;">Need help? Call us at +91 98765 43210</p>
+</div>
+{% endblock %}

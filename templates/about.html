@@ -1,0 +1,126 @@
+{% extends "base.html" %}
+{% block title %}About Us - Foodie Express{% endblock %}
+
+{% block content %}
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap');
+
+    .about-hero{
+        background: linear-gradient(135deg, #ff6a00 0%, #ee0979 100%);
+        color: white;
+        padding: 80px 20px 70px;
+        text-align: center;
+        border-bottom-left-radius: 35px;
+        border-bottom-right-radius: 35px;
+        margin: -20px -20px 40px -20px;
+        position: relative;
+        overflow: hidden;
+        font-family:'Poppins',sans-serif;
+    }
+    .about-hero::before{
+        content:'❤️ 🍕 🍔 🍝'; position:absolute; top:15px; left:50%; transform:translateX(-50%);
+        font-size:70px; opacity:0.12;
+    }
+    .about-hero h1{font-size:48px; font-weight:800; margin-bottom:10px;}
+    .about-hero p{font-size:18px; opacity:0.95; max-width:500px; margin:0 auto;}
+
+    .about-container{max-width:1100px; margin:0 auto; padding:0 15px; font-family:'Poppins',sans-serif;}
+
+    /* STATS */
+    .stats-grid{
+        display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+        gap:20px; margin:-30px auto 45px; max-width:900px; position:relative; z-index:2;
+    }
+    .stat-card{
+        background:white; border-radius:18px; padding:20px; text-align:center;
+        box-shadow:0 12px 30px rgba(0,0,0,0.08); border:1px solid #fff0e6;
+    }
+    .stat-card h3{font-size:28px; font-weight:800; color:#ff6a00;}
+    .stat-card p{font-size:12px; font-weight:600; color:#666; letter-spacing:1px; text-transform:uppercase; margin-top:4px;}
+
+    /* PANEL REDESIGN */
+    .panel{
+        background:white; border-radius:22px; padding:35px 32px;
+        box-shadow:0 10px 30px rgba(0,0,0,0.05); border:1px solid #fff0e6;
+        margin-bottom:30px;
+    }
+    .panel h2{
+        font-size:24px; font-weight:700; color:#111; margin:28px 0 12px;
+        display:flex; align-items:center; gap:10px;
+    }
+    .panel h2:first-child{margin-top:0}
+    .panel p{font-size:14.5px; line-height:1.7; color:#555; margin-bottom:10px;}
+    
+    .mission-grid{
+        display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:22px; margin-top:20px;
+    }
+    .mission-card{
+        background:#fffaf5; border:1px solid #ffe9d6; border-radius:16px; padding:22px; transition:0.3s;
+    }
+    .mission-card:hover{transform:translateY(-6px); border-color:#ff6a00; background:white; box-shadow:0 10px 25px rgba(255,106,0,0.1)}
+    .mission-icon{font-size:32px; margin-bottom:10px; background:white; width:55px; height:55px; line-height:55px; text-align:center; border-radius:12px; box-shadow:0 4px 10px rgba(0,0,0,0.05)}
+
+    /* WHY CHOOSE US - LIST TO CARDS */
+    .why-list{list-style:none; padding:0; display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; margin-top:15px;}
+    .why-list li{
+        background:#fffaf5; border:1px solid #ffe9d6; padding:14px 16px; border-radius:14px;
+        font-size:13.5px; font-weight:600; color:#333; display:flex; align-items:center; gap:10px; transition:0.3s;
+    }
+    .why-list li:hover{background:white; border-color:#ff6a00; transform:translateX(4px)}
+</style>
+
+<section class="about-hero">
+    <h1>About Foodie Express ❤️</h1>
+    <p>Good food brings people together. We deliver happiness, not just food.</p>
+</section>
+
+<div class="about-container">
+
+    <!-- STATS - NEW ATTRACTIVE ADDITION -->
+    <div class="stats-grid">
+        <div class="stat-card"><h3>10k+</h3><p>Happy Customers</p></div>
+        <div class="stat-card"><h3>100+</h3><p>Delicious Dishes</p></div>
+        <div class="stat-card"><h3>4.9⭐</h3><p>Average Rating</p></div>
+        <div class="stat-card"><h3>30min</h3><p>Fast Delivery</p></div>
+    </div>
+
+    <div class="panel">
+        <h2>👋 Who We Are</h2>
+        <p>Foodie Express is a food ordering website designed to make ordering your favourite dishes easy and convenient. Born in Ballarpur, we started with a simple idea - everyone deserves hot, delicious food without the hassle.</p>
+        <p>From late-night cravings to family dinners, we are here to make every meal special. We partner with the best local kitchens to bring you authentic flavors right at your doorstep.</p>
+
+        <div class="mission-grid">
+            <div class="mission-card">
+                <div class="mission-icon">🎯</div>
+                <h3 style="font-size:18px; margin-bottom:6px;">Our Mission</h3>
+                <p>Our mission is to provide a simple ordering experience, a variety of delicious dishes and convenient home delivery. We want to make food ordering as easy as a single click.</p>
+            </div>
+            <div class="mission-card">
+                <div class="mission-icon">💡</div>
+                <h3 style="font-size:18px; margin-bottom:6px;">Our Vision</h3>
+                <p>To become Maharashtra's most loved food delivery family, where quality meets speed and every order feels like home-made love delivered.</p>
+            </div>
+        </div>
+
+        <h2>✨ Why Choose Us?</h2>
+        <!-- Same points, only design changed to cards -->
+        <ul class="why-list">
+            <li>🍕 A variety of food dishes</li>
+            <li>🛒 Easy online ordering</li>
+            <li>💰 Clear prices and order totals</li>
+            <li>🏠 Convenient delivery address entry</li>
+            <li>❤️ Simple and user-friendly website</li>
+            <li>⚡ Lightning fast 30min delivery</li>
+        </ul>
+
+        <div style="margin-top:35px; background:linear-gradient(135deg,#111,#333); color:white; border-radius:18px; padding:24px 28px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:15px;">
+            <div>
+                <h3 style="font-size:20px;">Hungry? Let's Order Now! 🍔</h3>
+                <p style="font-size:13px; opacity:0.8; margin-top:4px;">Fresh food is just one click away.</p>
+            </div>
+            <a href="{{ url_for('menu') }}" style="background:linear-gradient(90deg,#ff6a00,#ffce00); color:#111; padding:12px 24px; border-radius:25px; text-decoration:none; font-weight:800; font-size:14px;">Explore Menu →</a>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

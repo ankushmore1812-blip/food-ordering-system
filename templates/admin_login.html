@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+{% block title %}Admin Login - Foodie Express{% endblock %}
+
+{% block content %}
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap');
+    *{font-family:'Poppins',sans-serif}
+
+    .admin-wrapper{
+        min-height: 80vh;
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        max-width: 1000px;
+        margin: 40px auto;
+        background: white;
+        border-radius: 24px;
+        overflow: hidden;
+        box-shadow: 0 25px 70px rgba(0,0,0,0.12);
+        border: 1px solid #eee;
+    }
+
+    /* LEFT - ADMIN BRANDING */
+    .admin-left{
+        background: linear-gradient(165deg, #111 0%, #2a2a2a 100%);
+        color: white;
+        padding: 45px 40px;
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+    .admin-left::before{
+        content:''; position:absolute; top:-50px; right:-50px; width:200px; height:200px;
+        background: linear-gradient(135deg,#ff6a00,#ee0979); border-radius:50%; opacity:0.12;
+    }
+    .admin-left::after{
+        content:'🔐'; position:absolute; right:20px; bottom:20px; font-size:100px; opacity:0.06;
+    }
+    .admin-badge{
+        background: rgba(255,106,0,0.15); border:1px solid rgba(255,106,0,0.3); color:#ff9a4a;
+        padding:6px 14px; border-radius:20px; font-size:11px; font-weight:700; letter-spacing:1px;
+        display:inline-block; margin-bottom:18px; position:relative;
+    }
+    .admin-left h2{font-size:32px; font-weight:800; line-height:1.2; position:relative;}
+    .admin-left p.sub{font-size:13px; opacity:0.6; margin-top:12px; line-height:1.6; position:relative;}
+    
+    .admin-stats{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:30px; position:relative;}
+    .stat-card{background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.08); border-radius:14px; padding:14px;}
+    .stat-card b{font-size:18px; display:block; color:#ffce00;} .stat-card span{font-size:11px; opacity:0.6;}
+
+    /* RIGHT - FORM - SAME FUNCTIONALITY */
+    .admin-right{
+        padding: 45px 38px;
+        background: #fffaf8;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+    .form-card{width:100%; background:transparent; box-shadow:none; padding:0; border:none; text-align:left;}
+    .form-card h1{font-size:26px; font-weight:800; color:#111; text-align:left; margin-bottom:4px; display:flex; align-items:center; gap:10px;}
+    .form-card p.head-p{text-align:left; color:#666; font-size:13px; margin-bottom:24px;}
+
+    .form-card label{font-size:11.5px; font-weight:700; color:#444; display:block; margin:16px 0 6px; letter-spacing:0.5px; text-transform:uppercase;}
+    .form-card input{
+        width:100%; padding:14px 16px; border-radius:12px; border:1.5px solid #e8ddd5; outline:none;
+        font-size:14px; background:white; transition:0.3s;
+    }
+    .form-card input:focus{border-color:#111; box-shadow:0 0 0 4px rgba(0,0,0,0.06);}
+
+    .btn{
+        width:100%; padding:14px; border-radius:12px; border:none; font-weight:700; font-size:14px;
+        cursor:pointer; background:#111; color:white; margin-top:24px; transition:0.3s;
+        display:flex; align-items:center; justify-content:center; gap:8px;
+    }
+    .btn:hover{background:#000; transform:translateY(-2px); box-shadow:0 10px 25px rgba(0,0,0,0.2);}
+
+    .secure-note{
+        text-align:center; margin-top:18px; font-size:11px; color:#888; 
+        background:white; padding:10px; border-radius:10px; border:1px solid #eee;
+        display:flex; align-items:center; justify-content:center; gap:6px;
+    }
+
+    @media(max-width:850px){
+        .admin-wrapper{grid-template-columns:1fr; margin:15px;}
+        .admin-left{padding:30px 25px;}
+    }
+</style>
+
+<div class="admin-wrapper">
+    
+    <!-- LEFT - ONLY DESIGN -->
+    <div class="admin-left">
+        <div class="admin-badge">🔐 SECURE ACCESS</div>
+        <h2>Admin Panel<br>Control Center</h2>
+        <p class="sub">Manage orders, menu, customers & analytics. Only authorized access allowed.</p>
+
+        <div class="admin-stats">
+            <div class="stat-card"><b>100+</b><span>Daily Orders</span></div>
+            <div class="stat-card"><b>50+</b><span>Menu Items</span></div>
+            <div class="stat-card"><b>10k+</b><span>Customers</span></div>
+            <div class="stat-card"><b>4.9★</b><span>Rating</span></div>
+        </div>
+
+        <p style="margin-top:22px; font-size:11px; opacity:0.4; position:relative;">© 2026 Foodie Express Admin • Encrypted & Protected</p>
+    </div>
+
+    <!-- RIGHT - SAME FUNCTIONALITY -->
+    <div class="admin-right">
+        <div class="form-card">
+            <h1>Admin Login 🔐</h1>
+            <p class="head-p">Manage your food ordering system.<br>Enter your admin credentials to continue.</p>
+
+            <form method="POST">
+                <label>Admin Email *</label>
+                <input type="email" name="email" placeholder="admin@foodieexpress.com" required>
+
+                <label>Password *</label>
+                <input type="password" name="password" placeholder="••••••••" required>
+
+                <button class="btn" type="submit">🔓 Login as Admin</button>
+            </form>
+
+            <div class="secure-note">
+                <span>🛡️</span> This is a restricted area. All logins are monitored & logged.
+            </div>
+        </div>
+    </div>
+
+</div>
+{% endblock %}

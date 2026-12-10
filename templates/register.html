@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+{% block title %}Register - Foodie Express{% endblock %}
+
+{% block content %}
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap');
+    *{font-family:'Poppins',sans-serif}
+
+    .register-wrapper{
+        min-height: 85vh;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        max-width: 1050px;
+        margin: 30px auto;
+        background: white;
+        border-radius: 24px;
+        overflow: hidden;
+        box-shadow: 0 20px 60px rgba(0,0,0,0.08);
+        border: 1px solid #fff0e6;
+    }
+
+    /* LEFT - BRANDING */
+    .reg-left{
+        background: linear-gradient(160deg, #ff6a00 0%, #ee0979 100%);
+        color: white;
+        padding: 45px 40px;
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+    .reg-left::before{
+        content:'🍕 🍔 🍝 🍟'; position:absolute; top:20px; left:20px; font-size:50px; opacity:0.12; line-height:1.2;
+    }
+    .reg-left h2{font-size:36px; font-weight:800; line-height:1.2; position:relative;}
+    .reg-left p.sub{font-size:14px; opacity:0.9; margin-top:12px; line-height:1.6; position:relative;}
+    .benefits{margin-top:30px; position:relative;}
+    .benefit-item{display:flex; gap:12px; align-items:center; margin:14px 0; font-size:13px; background:rgba(255,255,255,0.12); padding:10px 14px; border-radius:12px; border:1px solid rgba(255,255,255,0.15);}
+    .benefit-icon{width:36px; height:36px; background:white; color:#ee0979; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:16px; flex-shrink:0;}
+
+    /* RIGHT - FORM - SAME FUNCTIONALITY */
+    .reg-right{
+        padding: 40px 38px;
+        background: white;
+    }
+    .form-card{width:100%; text-align:left; background:transparent; box-shadow:none; padding:0; border:none;}
+    .form-card h1{font-size:26px; font-weight:800; color:#111; text-align:left; margin-bottom:4px;}
+    .form-card p.head-sub{text-align:left; color:#666; font-size:13px; margin-bottom:22px;}
+
+    .form-card label{font-size:11.5px; font-weight:700; color:#444; display:block; margin:16px 0 6px; letter-spacing:0.5px; text-transform:uppercase;}
+    .form-card input{
+        width:100%; padding:13px 16px; border-radius:12px; border:1.5px solid #ffe0cc; outline:none;
+        font-size:14px; background:#fffaf5; transition:0.3s;
+    }
+    .form-card input:focus{border-color:#ff6a00; background:white; box-shadow:0 0 0 4px rgba(255,106,0,0.08);}
+
+    .btn{
+        width:100%; padding:14px; border-radius:12px; border:none; font-weight:700; font-size:14px;
+        cursor:pointer; background:linear-gradient(90deg,#ff6a00,#ee0979); color:white; margin-top:22px; transition:0.3s;
+    }
+    .btn:hover{transform:translateY(-2px); box-shadow:0 10px 25px rgba(238,9,121,0.25);}
+
+    .login-link{text-align:center; margin-top:20px; font-size:13px; color:#555;}
+    .login-link a{color:#ff6a00; font-weight:700; text-decoration:none;}
+    .login-link a:hover{text-decoration:underline;}
+
+    @media(max-width:850px){
+        .register-wrapper{grid-template-columns:1fr; margin:15px;}
+        .reg-left{padding:30px 25px;}
+        .reg-left h2{font-size:28px;}
+    }
+</style>
+
+<div class="register-wrapper">
+    
+    <!-- LEFT SIDE - ONLY DESIGN -->
+    <div class="reg-left">
+        <h2>Join Foodie Express Today! 🍽️</h2>
+        <p class="sub">Create account and get 50% OFF on your first order + FREE delivery for 1 month!</p>
+
+        <div class="benefits">
+            <div class="benefit-item"><div class="benefit-icon">🎉</div><div><b>50% OFF</b> on First Order - Code WELCOME50</div></div>
+            <div class="benefit-item"><div class="benefit-icon">⚡</div><div><b>30min Delivery</b> - Hot & fresh guarantee</div></div>
+            <div class="benefit-item"><div class="benefit-icon">💳</div><div><b>Secure Payments</b> - UPI, Cards, COD</div></div>
+        </div>
+
+        <p style="margin-top:25px; font-size:11px; opacity:0.7; position:relative;">⭐ 4.9 Rated • 10k+ Happy Customers • Made with ❤️ in Ballarpur</p>
+    </div>
+
+    <!-- RIGHT SIDE - SAME FUNCTIONALITY -->
+    <div class="reg-right">
+        <div class="form-card">
+            <h1>Create Account 🍽️</h1>
+            <p class="head-sub">Join Foodie Express today! It takes less than 30 seconds.</p>
+
+            <form method="POST">
+                <label>Full Name *</label>
+                <input type="text" name="name" placeholder="John Doe" required>
+
+                <label>Email Address *</label>
+                <input type="email" name="email" placeholder="you@example.com" required>
+
+                <label>Phone Number *</label>
+                <input type="tel" name="phone" placeholder="+91 98765 43210" required>
+
+                <label>Password (minimum 6 characters) *</label>
+                <input type="password" name="password" placeholder="••••••••" minlength="6" required>
+
+                <div style="font-size:11px; color:#888; margin-top:12px; background:#fffaf5; padding:8px 12px; border-radius:8px; border:1px solid #ffe9d6;">
+                    🔒 Your data is 100% safe & secure with us
+                </div>
+
+                <button class="btn" type="submit">Create Account →</button>
+            </form>
+
+            <p class="login-link">Already registered?
+                <a href="{{ url_for('login') }}">Login here</a>
+            </p>
+        </div>
+    </div>
+
+</div>
+{% endblock %}
